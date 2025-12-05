@@ -48,4 +48,24 @@ public class ProductoService {
         repopro.delete(id);
         return "Producto eliminado exitosamente";
     }
+    public Producto actualizar(Long id, Producto pro){
+        if(repopro.searchbyid(id)==null){
+            throw new RecursoNoEncontradoException("El producto con id "+id+" no fue encontrado");
+        }
+        Producto productoactual = repopro.searchbyid(id);
+        if(pro.getNombre() != null && productoactual.getNombre() != pro.getNombre()){
+            productoactual.setNombre(pro.getNombre());
+        }
+        if(pro.getDescripcion() != null && productoactual.getDescripcion() != pro.getDescripcion()){
+            productoactual.setDescripcion(pro.getDescripcion());
+        }
+        if(pro.getPrecio() !=null && pro.getPrecio().signum() != -1 && productoactual.getPrecio() != pro.getPrecio()){
+            productoactual.setPrecio(pro.getPrecio());
+        }
+        if(pro.getStock() != null && pro.getStock() >=0 && productoactual.getStock() != pro.getStock()){
+            productoactual.setStock(pro.getStock());
+        }
+        repopro.save(productoactual);
+        return productoactual;
+    }
 }

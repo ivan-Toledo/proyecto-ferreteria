@@ -21,10 +21,6 @@ public class ProductosRepository {
     } 
 
     @Transactional
-    public Producto actulizar(Producto pro){
-        return entityManager.merge(pro);
-    }
-    @Transactional
     public void delete(Long id){
         Producto pro = searchbyid(id);
         if(pro != null){

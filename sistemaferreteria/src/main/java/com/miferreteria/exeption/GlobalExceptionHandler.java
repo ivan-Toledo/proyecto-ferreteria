@@ -3,12 +3,7 @@ package com.miferreteria.exeption;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import com.miferreteria.exeption.RecursoNoEncontradoException;
-import com.miferreteria.exeption.ValidacionException;
-
 import com.miferreteria.dto.ErrorDTO;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
